@@ -7,7 +7,7 @@
 ## Peli-idea ja tavoite
 
 **Aarrejahti** 
-- Peli on kahden pelaajan korttipeli. Sen tavoitteena on saada kolme pistettä keräämällä kolikoita, varastamalla niitä muilta tai löytämällä kultaharkon.
+- Peli on kahden pelaajan korttipeli. Sen tavoitteena on saada kolme pistettä keräämällä kolikoita, varastamalla niitä muilta tai löytämällä rahasäkin.
 
 **Pelin kulku**
 - Peli aloitetaan niin, että pelaajat kirjoittavat nimensä etusivulla oleviin syöttökenttiin. 
@@ -16,15 +16,15 @@
 - Kortin vaikutus toteutuu heti nostamisen jälkeen.
 
 **Eri kortit:**
-- Kolikko: Saat yhden pisteen.
-- Kultaharkko: Voitat pelin heti.
-- Huti: Mitään ei tapahdu.
-- Rosvo: Menetät yhden pisteet, jos on pisteitä.
-- Ryöstöretki: Saat vastustajalta yhden pisteet, jos hänellä on pisteitä.
+- Kolikko: 🪙 Saat yhden pisteen.
+- Rahasäkki: 💰 Voitat pelin heti.
+- Huti: ❌ Mitään ei tapahdu.
+- Rosvo: 🥷 Menetät yhden pisteet, jos on pisteitä.
+- Ryöstöretki: 🏴‍☠️ Saat vastustajalta yhden pisteet, jos hänellä on pisteitä.
 
 **Voittaminen**
 - Pelin voittaa saamalla kolme pistettä, joko löytämällä kolikkoja tai varastamalla kolikoita toiselta pelaajalta.
-- Jos löytää kultaharkon voittaa heti. Kultaharkkoja on pelissä vain yksi kappale.
+- Jos löytää rahasäkin voittaa heti. Rahasäkkejä on pelissä vain yksi kappale.
 
 **Kestävän kehtyksen tavoite**
 - Peli liittyy kestävän kehityksen tavoitteeseen 1.Ei köyhyyttä (poistaa köyhyys kaikissa sen muodoissa). Pelin kolikot kuvaavat taloudellisia resursseja, joita tarvitaan ihmisten toimeentuloon. Pelissä on kolikoita, joita kerätään ja menetetään, mikä kuvastaa taloudellisen tilanteen vaihtelua ja rahan merkitystä.
@@ -35,7 +35,7 @@
 - Pelissä näytetään viestejä, jotka kertovat, mitä kortin nostamisesta tapahtui.
 - Korttien vaikutukset päivittävät pelaajien pisteitä pelin aikana.
 - Pelaajien nimet, pisteet ja pelin vuoro näytetään pelisivulla.
-- Pelaaja voittaa, kun hän saa kolme pistettä tai löytää kultaharkon.
+- Pelaaja voittaa, kun hän saa kolme pistettä tai löytää rahasäkin.
 - Pelin tiedot tallennetaan game_data.json-tiedostoon.
 
 ## Käytetyt teknologiat
