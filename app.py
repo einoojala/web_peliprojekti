@@ -26,11 +26,11 @@ def luo_kortit():
             "tyyppi": "kolikko",
             "naytetty": False
         })
-    # 1 kultaharkkokortti
+    # 1 Rahasäkkikortti
     kortit.append({
         "id": len(kortit),
-        "nimi": "Kultaharkko",
-        "tyyppi": "kulta",
+        "nimi": "Rahasäkki",
+        "tyyppi": "raha",
         "naytetty": False
     })
     # 23 tyhjää korttia
@@ -180,10 +180,10 @@ def valitse_kortti():
         pelaaja["kolikot"] += 1
         viesti = pelaaja["nimi"] + " sai yhden kolikon!"
 
-    elif valittu_kortti["tyyppi"] == "kulta":
+    elif valittu_kortti["tyyppi"] == "raha":
         peli["peli_loppu"] = True
         peli["voittaja"] = pelaaja["nimi"]
-        viesti = pelaaja["nimi"] + " löysi kultaharkon ja voitti!"
+        viesti = pelaaja["nimi"] + " löysi rahasäkin ja voitti!"
     elif valittu_kortti["tyyppi"] == "rosvo":
         if pelaaja["kolikot"] > 0:
             pelaaja["kolikot"] -= 1
