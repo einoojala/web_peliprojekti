@@ -234,3 +234,21 @@ input {
     gap: 15px;
     margin-top: 30px;
 }
+
+/* puhelin version ulkoasu */
+@media (max-width: 700px) {
+    /* Kortit  viiteen sarakkeeseen */
+    .card-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 7px;
+    }
+    /* Pienennetään korkeutta ja tekstin kokoa */
+    .card {
+        min-height: 75px;
+        font-size: 24px;
+    }
+    /* Pienennetään pelaajien tietolaatikoiden väliä */
+    .players {
+        gap: 10px;
+    }
+}
