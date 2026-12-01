@@ -28,6 +28,16 @@ function showGame(peli) {
 
     cardGrid.replaceChildren();
 
+     peli.kortit.forEach((card, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = card.naytetty ? "card card-front" : "card card-back";
+        button.textContent = card.naytetty ? card.nimi : "?";
+        button.disabled = card.naytetty || peli.peli_loppu;
+        button.setAttribute(
+            "aria-label",
+            `Kortti ${index + 1}: ${card.naytetty ? card.nimi : "käännä kortti"}`
+
 }
 
 createBoard();
