@@ -10,10 +10,12 @@
 - Peli on kahden pelaajan korttipeli. Sen tavoitteena on saada kolme pistettä keräämällä kolikoita, varastamalla niitä muilta tai löytämällä rahasäkin.
 
 **Pelin kulku**
-- Peli aloitetaan niin, että pelaajat kirjoittavat nimensä etusivulla oleviin syöttökenttiin. 
-- Tämän jälkeen painetaan Aloita peli painiketta. 
-- Pelaajat kääntävät vuorotellen kortteja. 
-- Kortin vaikutus toteutuu heti nostamisen jälkeen.
+1. Pelaajat kirjoittavat nimensä etusivulla oleviin syöttökenttiin.
+2. Tämän jälkeen painetaan **Aloita peli** -painiketta.
+3. Pelaajat kääntävät vuorotellen yhden kortin kerrallaan.
+4. Kääntämättömät kortit on merkitty kysymysmerkillä (?).
+5. Kortin vaikutus toteutuu heti, kun kortti käännetään.
+6. Käännetyt kortit jäävät näkyviin.
 
 **Eri kortit:**
 - Kolikko: 🪙 Saat yhden pisteen.
