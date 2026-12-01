@@ -1,37 +1,43 @@
-const ROWS = 10;
-const COLUMNS = 5;
+const cardGrid = document.getElementById("card-grid");
+const turnMessage = document.getElementById("turn-message");
+const cardMessage = document.getElementById("card-message");
+const winnerSection = document.getElementById("winner-section");
+const winnerMessage = document.getElementById("winner-message");
+const restartButton = document.getElementById("restart-button");
+const apiUrl = "/api/select";
 
-const board = Array.from(
-    { length: ROWS },
-    () => Array(COLUMNS).fill(null)
-);
+winnerSection.hidden = true;
 
-const boardElement = document.getElementById("game-board");
+function showGame(peli) {
 
-function createBoard() {
-    boardElement.replaceChildren();
+    document.getElementById("player1-name").textContent = peli.pelaajat[0].nimi;
+    document.getElementById("player1-coins").textContent = peli.pelaajat[0].kolikot;
+    document.getElementById("player2-name").textContent = peli.pelaajat[1].nimi;
+    document.getElementById("player2-coins").textContent = peli.pelaajat[1].kolikot;
 
-    for (let row = 0; row < ROWS; row++) {
-        for (let column = 0; column < COLUMNS; column++) {
-            const cell = document.createElement("button");
+    turnMessage.textContent = peli.peli_loppu
+        ? "Peli päättyi"
+        : `Vuorossa: ${peli.pelaajat[peli.vuoro].nimi}`;
 
-            cell.type = "button";
-            cell.className = "cell";
-            cell.dataset.row = row;
-            cell.dataset.column = column;
+    cardMessage.textContent = peli.viesti;
+    winnerSection.hidden = !peli.peli_loppu;
+    winnerSection.classList.toggle("hidden", !peli.peli_loppu);
+    winnerMessage.textContent = peli.peli_loppu
+        ? `${peli.voittaja} voitti pelin!`
+        : "";
 
-            cell.setAttribute(
-                "aria-label",
-                `Row ${row + 1}, column ${column + 1}`
-            );
+    cardGrid.replaceChildren();
 
-            cell.addEventListener("click", () => {
-                console.log("Clicked:", row, column);
-            });
+     peli.kortit.forEach((card, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = card.naytetty ? "card card-front" : "card card-back";
+        button.textContent = card.naytetty ? card.nimi : "?";
+        button.disabled = card.naytetty || peli.peli_loppu;
+        button.setAttribute(
+            "aria-label",
+            `Kortti ${index + 1}: ${card.naytetty ? card.nimi : "käännä kortti"}`
 
-            boardElement.appendChild(cell);
-        }
-    }
 }
 
 createBoard();
