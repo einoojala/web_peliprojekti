@@ -202,13 +202,36 @@ def valitse_kortti():
     if pelaaja["kolikot"] >= 3 and not peli["peli_loppu"]:
         peli["peli_loppu"] = True
         peli["voittaja"] = pelaaja["nimi"]
+        viesti = pelaaja["nimi"] + " keräsi kolme kolikkoa ja voitti!"
+    # Lasketaan, montako korttia on vielä jäljellä
+    kayttamattomat = 0
 
+    for kortti in peli["kortit"]:
+        if not kortti["naytetty"]:
+            kayttamattomat += 1
 
+    # Jos kaikki kortit on käytetty, peli päättyy
+    if kayttamattomat == 0 and not peli["peli_loppu"]:
+        peli["peli_loppu"] = True
+        kolikot1 = peli["pelaajat"][0]["kolikot"]
+        kolikot2 = peli["pelaajat"][1]["kolikot"]
 
+        if kolikot1 > kolikot2:
+            peli["voittaja"] = peli["pelaajat"][0]["nimi"]
+        elif kolikot2 > kolikot1:
+            peli["voittaja"] = peli["pelaajat"][1]["nimi"]
+        else:
+            peli["voittaja"] = "Tasapeli"
+        viesti = "Kaikki kortit on käytetty. Voittaja: " + peli["voittaja"]
 
+    # vuoro vaihtuu, jos peli ei ole vielä päättynyt
+    if not peli["peli_loppu"]:
+        peli["vuoro"] = 1 - peli["vuoro"]
 
-
-
+    # Tallennetaan tapahtuman viesti ja pelin uudet tiedot
+    peli["viesti"] = viesti
+    tallenna_peli(peli)
+    return jsonify(pelin_naytettavat_tiedot(peli))
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=3000, use_reloader=True)
