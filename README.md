@@ -49,7 +49,7 @@
 ## Ohjeet sovelluksen käynnistämiseen
 
 
-## Lyhyt kuvaus työnjaosta
+## Kuvaus työnjaosta
 Työnjako peliprojektissa:
 - Liul keskittyi index.html ja main.js tiedostoihin.
 - Usman keskittyi instructions.html ja main.js tiedostoihin.
