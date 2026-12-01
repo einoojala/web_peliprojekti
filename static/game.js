@@ -28,7 +28,7 @@ function showGame(peli) {
 
     cardGrid.replaceChildren();
 
-     peli.kortit.forEach((card, index) => {
+    peli.kortit.forEach((card, index) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = card.naytetty ? "card card-front" : "card card-back";
@@ -38,10 +38,41 @@ function showGame(peli) {
             "aria-label",
             `Kortti ${index + 1}: ${card.naytetty ? card.nimi : "käännä kortti"}`
 
+        );
+
+        button.addEventListener("click", () => selectCard(card.id));
+        cardGrid.append(button);
+    });
 }
 
-createBoard();
+async function updateGame(options) {
+    try{
+        const response = await fetch(apiUrl, {cache: "no-store", ...options});
+        const peli = await response.json();
 
-function flipCard() {}
+        if(!response.ok){
+            cardMessage.textContent = peli.console.error || "pelitietojen hakeminen epäonnistui";
+            return;
+        }
+        showGame(peli);
+    } catch {
+        cardMessage.textContent = "Pelitilannetta ei saatu. Lataa uudellen."
+    }
+}
 
-function checkForMatch() {}
+function selectCard(cardId) {
+    cardGrid.querySelectorAll("button").forEach((button)=> {
+        button.disabled = true;
+    });
+    updateGame({
+        method: "POST",
+        headers: {"Content-Type"; "application/json"},
+        body: JSON.stringify({card_id: cardId})
+    });
+}
+
+document.getElementById("restart-button").addEventListener("click", () => {
+    window.location.href = "/aarrejahti/etusivu";
+});
+
+updateGame();
