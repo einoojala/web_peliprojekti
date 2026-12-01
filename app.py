@@ -85,15 +85,15 @@ def pelin_naytettavat_tiedot(peli):
 
 @app.route("/aarrejahti/etusivu")
 def etusivu():
-    return render_template("index.html")
+    return render_template("/templates/index.html")
 
 @app.route("/aarrejahti/peli")
 def pelisivu():
-    return render_template("game.html")
+    return render_template("/templates/game.html")
 
 @app.route("/aarrejahti/ohjeet")
 def ohjesivu():
-    return render_template("instructions.html")
+    return render_template("/templates/instructions.html")
 
 # Aloitta uuden pelin
 @app.route("/api/start", methods=["POST"])
