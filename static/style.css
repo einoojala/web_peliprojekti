@@ -242,13 +242,39 @@ input {
         grid-template-columns: repeat(5, 1fr);
         gap: 7px;
     }
-    /* Pienennetään korkeutta ja tekstin kokoa */
     .card {
         min-height: 75px;
         font-size: 24px;
     }
-    /* Pienennetään pelaajien tietolaatikoiden väliä */
     .players {
         gap: 10px;
+    }
+    .player-box{
+        padding: 10px;
+    }
+    .player-box h2{
+        font-size: 17px;
+    }
+    .game-navigation{
+        flex-direction: column;
+    }
+}
+
+/*pienet puhelimet*/
+@media (max-width: 400px){
+    .card-grid{
+        /*kortit viiteen sarakkeeseen ja väliä pienemmäksi*/
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px
+    }
+    .card {
+        min-height: 60px;
+        font-size: 20px;
+    }
+    .aloitus-container{
+        padding: 22px;
+    }
+    .aloitus-container h1{
+        padding: 34px;
     }
 }
