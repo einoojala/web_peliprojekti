@@ -1,3 +1,10 @@
+const gamePage = document.getElementById("gamepage");
+const cardGrid = document.getElementById("card-grid");
+const turnMessage = document.getElementById("turn-message");
+const cardMessage = document.getElementById("card-message");
+const winnerMessage = document.getElementById("winner-message");
+const restartButton = document.getElementById("restart-button");
+
 const ROWS = 10;
 const COLUMNS = 5;
 
