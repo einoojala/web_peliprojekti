@@ -53,12 +53,13 @@
 
 **Pelin käynnistäminen paikallisesti**
 - Jos haluat pelata peliä omalla tietokoneellasi paikallisesti, noudata näitä ohjeita:
-    1. Lataa projektin tiedostot omalle tietokoneelle.
-    2. Avaa projekti koodieditorissa.
-    3. Luo ja aktivoi virtuaaliympäristö.
-    4. Asenna tarvittavat kirjastot komennolla `pip install -r requirements.txt`.
-    5. Käynnistä Flask-sovellus suorittamalla `app.py`-tiedosto.
-    6. Avaa selaimessa osoite http://127.0.0.1:3000/aarrejahti/etusivu.
+
+1. Lataa projektin tiedostot omalle tietokoneelle.
+2. Avaa projekti koodieditorissa.
+3. Luo ja aktivoi virtuaaliympäristö.
+4. Asenna tarvittavat kirjastot komennolla `pip install -r requirements.txt`.
+5. Käynnistä Flask-sovellus suorittamalla `app.py`-tiedosto.
+6. Avaa selaimessa osoite http://127.0.0.1:3000/aarrejahti/etusivu.
 
 ## Kuvaus työnjaosta
 Työnjako peliprojektissa:
