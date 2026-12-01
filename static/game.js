@@ -1,44 +1,33 @@
-const gamePage = document.getElementById("gamepage");
 const cardGrid = document.getElementById("card-grid");
 const turnMessage = document.getElementById("turn-message");
 const cardMessage = document.getElementById("card-message");
+const winnerSection = document.getElementById("winner-section");
 const winnerMessage = document.getElementById("winner-message");
 const restartButton = document.getElementById("restart-button");
+const apiUrl = "/api/select";
 
-const ROWS = 10;
-const COLUMNS = 5;
+winnerSection.hidden = true;
 
-const board = Array.from(
-    { length: ROWS },
-    () => Array(COLUMNS).fill(null)
-);
+function showGame(peli) {
 
-const boardElement = document.getElementById("game-board");
+    document.getElementById("player1-name").textContent = peli.pelaajat[0].nimi;
+    document.getElementById("player1-coins").textContent = peli.pelaajat[0].kolikot;
+    document.getElementById("player2-name").textContent = peli.pelaajat[1].nimi;
+    document.getElementById("player2-coins").textContent = peli.pelaajat[1].kolikot;
 
-function createBoard() {
-    boardElement.replaceChildren();
+    turnMessage.textContent = peli.peli_loppu
+        ? "Peli päättyi"
+        : `Vuorossa: ${peli.pelaajat[peli.vuoro].nimi}`;
 
-    for (let row = 0; row < ROWS; row++) {
-        for (let column = 0; column < COLUMNS; column++) {
-            const cell = document.createElement("button");
+    cardMessage.textContent = peli.viesti;
+    winnerSection.hidden = !peli.peli_loppu;
+    winnerSection.classList.toggle("hidden", !peli.peli_loppu);
+    winnerMessage.textContent = peli.peli_loppu
+        ? `${peli.voittaja} voitti pelin!`
+        : "";
 
-            cell.type = "button";
-            cell.className = "cell";
-            cell.dataset.row = row;
-            cell.dataset.column = column;
+    cardGrid.replaceChildren();
 
-            cell.setAttribute(
-                "aria-label",
-                `Row ${row + 1}, column ${column + 1}`
-            );
-
-            cell.addEventListener("click", () => {
-                console.log("Clicked:", row, column);
-            });
-
-            boardElement.appendChild(cell);
-        }
-    }
 }
 
 createBoard();
