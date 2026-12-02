@@ -51,7 +51,7 @@ async function updateGame(options) {
         const peli = await response.json();
 
         if(!response.ok){
-            cardMessage.textContent = peli.console.error || "pelitietojen hakeminen epäonnistui";
+            cardMessage.textContent = peli.error || "pelitietojen hakeminen epäonnistui";
             return;
         }
         showGame(peli);
@@ -66,7 +66,7 @@ function selectCard(cardId) {
     });
     updateGame({
         method: "POST",
-        headers: {"Content-Type"; "application/json"},
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify({card_id: cardId})
     });
 }
