@@ -85,15 +85,15 @@ def pelin_naytettavat_tiedot(peli):
 
 @app.route("/aarrejahti/etusivu")
 def etusivu():
-    return render_template("/templates/index.html")
+    return render_template("index.html")
 
 @app.route("/aarrejahti/peli")
 def pelisivu():
-    return render_template("/templates/game.html")
+    return render_template("game.html")
 
 @app.route("/aarrejahti/ohjeet")
 def ohjesivu():
-    return render_template("/templates/instructions.html")
+    return render_template("instructions.html")
 
 # Aloittaa uuden pelin.
 @app.route("/api/start", methods=["POST"])
@@ -119,17 +119,17 @@ def aloita_peli():
             {"nimi": nimi2, "kolikot": 0}
         ],
         "vuoro": 0,
-        "kortit": luo_kortit,
+        "kortit": kortit,
         "peli_loppu": False,
         "voittaja": "",
         "viesti": "Peli alkaa!"
     }
-    # Tallennetaan uusi peli tiedoston.
+    # Tallennetaan uusi peli tiedostoon.
     tallenna_peli(peli)
     return jsonify(pelin_naytettavat_tiedot(peli))
 
 # Hakee käynnissä olevan pelin tiedot.
-@app.route("/api/select", methods=["POST"])
+@app.route("/api/select", methods=["GET"])
 def valitse_kortit():
     try:
         peli = hae_peli()
