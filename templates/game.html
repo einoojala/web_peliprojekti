@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pelinäkymä</title>
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/main.js" defer></script>
+    <script src="/static/game.js" defer></script>
 </head>
 
 <body class="pelisivu"> 
-
     <h1>Aarrejahti</h1> 
-
     <main class="game-container"> 
+
         <section class="players"> 
             <div class="player-box" id="player-one"> 
                 <h2 id="player1-name"></h2> 
@@ -27,6 +26,7 @@
                 </p> 
             </div> 
         </section> 
+
         <section class="turn-section"> 
             <h2 id="turn-message">Peli alkaa!</h2> 
             <p id="card-message"> 
@@ -34,7 +34,9 @@
             </p> 
         </section> 
        
-        <section class="card-grid" id="card-grid"> </section> 
+        <section class="card-grid" id="card-grid"> 
+
+        </section> 
 
         <section id="winner-section" class="winner-section hidden"> 
             <h2 id="winner-message"></h2> 
@@ -42,21 +44,21 @@
                 <button id="restart-button" class="main-button"> 
                     Aloita uudestaan 
                 </button> 
-                <a href="/" class="secondary-button"> 
+                <a href="/aarrejahti/etusivu" class="secondary-button"> 
                     Palaa päävalikkoon 
                 </a> 
             </div> 
         </section> 
 
         <nav class="game-navigation"> 
-            <a href="/templates/instructions.html" class="instruction-button"> 
+            <a href="/aarrejahti/ohjeet" class="instruction-button"> 
                 Ohjeet 
             </a> 
-            <a href="/templates/index.html" class="instruction-button"> 
-                Menuvalikko 
+            <a href="/aarrejahti/etusivu" class="instruction-button"> 
+                Menu
             </a> 
         </nav> 
+
     </main> 
 </body> 
-
 </html> 

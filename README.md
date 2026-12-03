@@ -10,10 +10,12 @@
 - Peli on kahden pelaajan korttipeli. Sen tavoitteena on saada kolme pistettä keräämällä kolikoita, varastamalla niitä muilta tai löytämällä rahasäkin.
 
 **Pelin kulku**
-- Peli aloitetaan niin, että pelaajat kirjoittavat nimensä etusivulla oleviin syöttökenttiin. 
-- Tämän jälkeen painetaan Aloita peli painiketta. 
-- Pelaajat kääntävät vuorotellen kortteja. 
-- Kortin vaikutus toteutuu heti nostamisen jälkeen.
+1. Pelaajat kirjoittavat nimensä etusivulla oleviin syöttökenttiin.
+2. Tämän jälkeen painetaan **Aloita peli** -painiketta.
+3. Pelaajat kääntävät vuorotellen yhden kortin kerrallaan.
+4. Kääntämättömät kortit on merkitty kysymysmerkillä (?).
+5. Kortin vaikutus toteutuu heti, kun kortti käännetään.
+6. Käännetyt kortit jäävät näkyviin.
 
 **Eri kortit:**
 - Kolikko: 🪙 Saat yhden pisteen.
@@ -47,10 +49,23 @@
 - JSON: Pelin tiedot tallennetaan game_data.json-tiedostoon.
 
 ## Ohjeet sovelluksen käynnistämiseen
+**Pelaaminen verkossa (Render)**
+- Peli on julkaistu Render-palvelussa, joten sitä voi pelata suoraan verkkoselaimessa ilman erillistä lataamista tai asentamista.
+- Avaa pelin verkko-osoiteessa: [], ja peli on valmis pelattavaksi!
 
+**Pelin käynnistäminen paikallisesti**
+- Jos haluat pelata peliä omalla tietokoneellasi paikallisesti, noudata näitä ohjeita:
 
-## Lyhyt kuvaus työnjaosta
-Työnjako peliprojektissa:
+1. Lataa projektin tiedostot omalle tietokoneelle.
+2. Avaa projekti koodieditorissa.
+3. Luo ja aktivoi virtuaaliympäristö.
+4. Asenna tarvittavat kirjastot komennolla `pip install -r requirements.txt`.
+5. Käynnistä Flask-sovellus suorittamalla `app.py`-tiedosto.
+6. Avaa selaimessa osoite http://127.0.0.1:3000/aarrejahti/etusivu.
+
+## Kuvaus työnjaosta
+**Työnjako peliprojektissa:**
+
 - Liul keskittyi index.html ja main.js tiedostoihin.
 - Usman keskittyi instructions.html ja main.js tiedostoihin.
 - Aapo keskittyi game.html ja game.js tiedostoihin.

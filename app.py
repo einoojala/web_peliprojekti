@@ -4,18 +4,18 @@ import json
 
 app = Flask(__name__)
 data = "game_data.json"
-# Tallentaa pelin tiedot
+# Tallentaa pelin tiedot.
 def tallenna_peli(peli):
     with open(data, "w", encoding="utf-8") as tiedosto:
         json.dump(peli, tiedosto, ensure_ascii=False, indent=4)
 
-# Lukee pelin tiedot
+# Lukee pelin tiedot.
 def hae_peli():
     with open(data, "r", encoding="utf-8") as tiedosto:
         peli = json.load(tiedosto)
     return peli
 
-# Luo kaikki pelin 50 korttia ja sekoittaa 
+# Luo kaikki pelin 50 korttia ja sekoittaa.
 def luo_kortit():
     kortit = []
     # 12 kolikkokorttia
@@ -60,15 +60,15 @@ def luo_kortit():
     random.shuffle(kortit)
     return kortit
 
-# Muodostaa pelistä tiedot, jotka voidaan lähettää JavaScriptille
+# Muodostaa pelistä tiedot, jotka voidaan lähettää JavaScriptille.
 def pelin_naytettavat_tiedot(peli):
     kortit = []
     for kortti in peli["kortit"]:
         if kortti["naytetty"]:
-            # Näytetään kortin kaikki tiedot, jos se on jo valittu
+            # Näytetään kortin kaikki tiedot, jos se on jo valittu.
             kortit.append(kortti)
         else:
-            # Piilotetaan kortin nimi, jos sitä ei ole vielä valittu
+            # Piilotetaan kortin nimi, jos sitä ei ole vielä valittu.
             kortit.append({
                 "id": kortti["id"],
                 "naytetty": False
@@ -95,11 +95,11 @@ def pelisivu():
 def ohjesivu():
     return render_template("instructions.html")
 
-# Aloitta uuden pelin
+# Aloittaa uuden pelin.
 @app.route("/api/start", methods=["POST"])
 def aloita_peli():
     tiedot = request.get_json()
-    # Tarkistetaan, että nimet on annettu
+    # Tarkistetaan, että nimet on annettu.
     if not tiedot or "player1" not in tiedot or "player2" not in tiedot:
         return jsonify({"error": "Kirjoita molempien pelaajien nimet."}), 400
     nimi1 = tiedot["player1"].strip()
@@ -110,26 +110,26 @@ def aloita_peli():
     if nimi1.lower() == nimi2.lower():
         return jsonify({"error": "Pelaajilla pitää olla eri nimet."}), 400
 
-    #luodaan uusi korttipakka
+    # Luodaan uusi korttipakka.
     kortit = luo_kortit()
-    #luodaan uuden pelin tiedot
+    # Luodaan uuden pelin tiedot.
     peli = {
         "pelaajat": [
             {"nimi": nimi1, "kolikot": 0},
             {"nimi": nimi2, "kolikot": 0}
         ],
         "vuoro": 0,
-        "kortit": luo_kortit,
+        "kortit": kortit,
         "peli_loppu": False,
         "voittaja": "",
         "viesti": "Peli alkaa!"
     }
-    #tallennetaan uusi peli tiedoston
+    # Tallennetaan uusi peli tiedostoon.
     tallenna_peli(peli)
     return jsonify(pelin_naytettavat_tiedot(peli))
 
-#hakee käynnissä olevan pelin tiedot
-@app.route("/api/select", methods=["POST"])
+# Hakee käynnissä olevan pelin tiedot.
+@app.route("/api/select", methods=["GET"])
 def valitse_kortit():
     try:
         peli = hae_peli()
@@ -137,23 +137,23 @@ def valitse_kortit():
         return jsonify({"error": "Peliä ei ole vielä aloitettu."}), 400
     return jsonify(pelin_naytettavat_tiedot(peli))
 
-#Käsittelee pelaajan valitseman kortin
+# Käsittelee pelaajan valitseman kortin.
 @app.route("/api/select", methods=["POST"])
 def valitse_kortti():
     try:
         peli = hae_peli()
     except (FileNotFoundError, json.JSONDecodeError):
         return jsonify({"error": "Peliä ei ole vielä aloitettu."}), 400
-    # Tarkistetaan, onko peli jo päättynyt
+    # Tarkistetaan, onko peli jo päättynyt.
     if peli["peli_loppu"]:
         return jsonify({"error": "Peli on jo päättynyt."}), 400
     tiedot = request.get_json()
 
-    #tarkistetaan että pyynnössö oi korti tunnisdte
+    # Tarkistetaan että pyynnössö on kortin tunniste.
     if not tiedot or "card_id" not in tiedot:
         return jsonify({"error": "Kortin tietoja ei saatu."}), 400
     kortin_id = tiedot["card_id"]
-    # Etsitään kortti sen tunnisteen perusteella
+    # Etsitään kortti sen tunnisteen perusteella.
     valittu_kortti = None
 
     for kortti in peli["kortit"]:
@@ -161,21 +161,21 @@ def valitse_kortti():
             valittu_kortti = kortti
             break
 
-    # Tarkistetaan, löytyikö kortti
+    # Tarkistetaan, löytyikö kortti.
     if valittu_kortti is None:
         return jsonify({"error": "Korttia ei löytynyt."}), 400
-    #rkistetaan, onko kortti jo käännetty
+    # Tarkistetaan, onko kortti jo käännetty.
     if valittu_kortti["naytetty"]:
         return jsonify({"error": "Tämä kortti on jo valittu."}), 400
 
-    # kenen vuoro on
+    # Kenen vuoro on.
     pelaaja = peli["pelaajat"][peli["vuoro"]]
-    # Selvitetään toinen pelaaja
+    # Selvitetään toinen pelaaja.
     vastustaja = peli["pelaajat"][1 - peli["vuoro"]]
-    #äännetään valittu kortti näkyviin
+    # Käännetään valittu kortti näkyviin.
     valittu_kortti["naytetty"] = True
 
-    # tarkastetaan, mitä valittu kortti tekee
+    # Tarkastetaan, mitä valittu kortti tekee.
     if valittu_kortti["tyyppi"] == "kolikko":
         pelaaja["kolikot"] += 1
         viesti = pelaaja["nimi"] + " sai yhden kolikon!"
@@ -198,19 +198,19 @@ def valitse_kortti():
         else:
             viesti = "Ryöstöretki ei onnistunut."
             
-    # Pelaaja voittaa, jos hänellä on vähintään kolme kolikkoa
+    # Pelaaja voittaa, jos hänellä on vähintään kolme kolikkoa.
     if pelaaja["kolikot"] >= 3 and not peli["peli_loppu"]:
         peli["peli_loppu"] = True
         peli["voittaja"] = pelaaja["nimi"]
         viesti = pelaaja["nimi"] + " keräsi kolme kolikkoa ja voitti!"
-    # Lasketaan, montako korttia on vielä jäljellä
+    # Lasketaan, montako korttia on vielä jäljellä.
     kayttamattomat = 0
 
     for kortti in peli["kortit"]:
         if not kortti["naytetty"]:
             kayttamattomat += 1
 
-    # Jos kaikki kortit on käytetty, peli päättyy
+    # Jos kaikki kortit on käytetty, peli päättyy.
     if kayttamattomat == 0 and not peli["peli_loppu"]:
         peli["peli_loppu"] = True
         kolikot1 = peli["pelaajat"][0]["kolikot"]
@@ -224,14 +224,14 @@ def valitse_kortti():
             peli["voittaja"] = "Tasapeli"
         viesti = "Kaikki kortit on käytetty. Voittaja: " + peli["voittaja"]
 
-    # vuoro vaihtuu, jos peli ei ole vielä päättynyt
+    # Vuoro vaihtuu, jos peli ei ole vielä päättynyt.
     if not peli["peli_loppu"]:
         peli["vuoro"] = 1 - peli["vuoro"]
 
-    # Tallennetaan tapahtuman viesti ja pelin uudet tiedot
+    # Tallennetaan tapahtuman viesti ja pelin uudet tiedot.
     peli["viesti"] = viesti
     tallenna_peli(peli)
     return jsonify(pelin_naytettavat_tiedot(peli))
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=3000, use_reloader=True)
+    app.run(host="127.0.0.1", port=3000, use_reloader=True)
