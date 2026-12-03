@@ -149,8 +149,32 @@ async function playCard(cardId) {
             console.error(gameData.error || "Kortin pelaaminen epäonnistui.");
             return;
         }
-        
-    
 
-)}
+        if (gameData.game_over) {
+
+            document.getElementById("gameMessage").textContent =
+                gameData.winner + "voitti pelin"
+
+            document.querySelectorAll(".card").forEach(card => {
+                card.disabled = true;
+            })
+
+            return;
+
+        }
+
+        updateGame();
+
+    } catch (error) {
+
+        console.error("Kortin pelaamisessa tapahtui virhe:", error);
+    
+    }
+
+}
+
+
+        
+
+});
 
