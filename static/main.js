@@ -22,51 +22,57 @@ document.addEventListener("DOMContentLoaded", () => {
             
             errorMessage.textContent = "Anna molempien pelaajien nimet!";
             return;
+        }
 
-    }
+        try {
 
-try {
+            const response = await fetch("/start_game", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    player1: player1Name,
+                    player2: player2Name
+                })
+            });
 
-    const response = await fetch("/start_game", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-    })
+
+
+            const gameData = await response.json();
+
+
+            if (!response.ok || gameData.error) {
+                errorMessage.textContent =
+                    gameData.error || "Pelin aloittaminen epäonnistunut.";
+                return;
+            }
+
+
+            document.getElementById("startScreen").style.display = "none";
+            document.getElementById("gameScreen").style.display = "block";
+
+
+            document.getElementById("player1Name").text.Content =
+                gameData.Player1;
+
+
+            document.getElementById("player2Name").text.Content =
+                gameData.Player2;
+
+        } catch (error) {
+
+            console.error("Virhe:", error);
+            errorMessage.textContent =
+                "Yhteys palvelimeen epäonnistui.";
+
+        }
+
+
+
+
+
 });
-
-
-const gameData = await response.json();
-
-
-if (!response.ok || gameData.error) {
-    errorMessage.textContent =
-       gameData.error || "Pelin aloittaminen epäonnistunut.";
-    return;
-}
-
-
-document.getElementById("startScreen").style.display = "none";
-document.getElementById("gameScreen").style.display = "block";
-
-
-document.getElementById("player1Name").text.Content =
-   gameData.Player1;
-
-
-document.getElementById("player2Name").text.Content =
-   gameData.Player2;
-
-
-} catch (error) {
-
-    console.error("Virhe:", error);
-    errorMessage.textContent =
-        "Yhteys palvelimeen epäonnistui.";
-
-}
-
-{(;
 
 help.helpButton.addEventListener("click", () => {
 
@@ -106,10 +112,43 @@ async function updateGame() {
 
 
             return;
+        }
 
-        }
-        }
+        document.getElementById("coins").textContent =
+            gameData.coins;
+
+
+        document.getElementById("currentPlayer").textContent =
+            gameData.current_player;
+
+    } catch (error) {
+
+        console.error("Pelitietojen päivitys epäonnistui:", error):
     }
+
+}
+
+
+async function playCard(cardId) {
+
+    try {
+
+        const response = await fetch("/play_card", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                card_id: cardId
+            })
+        });
+
+        const gameData = await response.json();
+
+        if (!response.ok || gameData.error) {
+            console.error(gameData.error || "Kortin pelaaminen epäonnistui.");
+            return;
+        }
         
     
 
