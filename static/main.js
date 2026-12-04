@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Tarkistetaan, että molemmat pelaajat ovat antaneet nimensä.
         if (player1Name === "" || player2Name === "") {
             errorMessage.textContent = "Anna molempien pelaajien nimet!";
-            return; // Keskeytetään, jos nimi puuttuu.
+            return;
         }
 
         // Aloitetaan yhteys Python-palvelimeen.
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch("/api/start", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json" // Määritetään tiedon muodoksi JSON.
+                    "Content-Type": "application/json"
                 },
                 // Muutetaan pelaajien nimet JSON-muotoon lähetystä varten.
                 body: JSON.stringify({
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!response.ok || gameData.error) {
                 errorMessage.textContent =
                     gameData.error || "Pelin aloittaminen epäonnistui.";
-                return; // Keskeytetään, jos palvelin palauttaa virheen.
+                return;
             }
 
             // Pelisivulle siirtyminen.
