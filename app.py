@@ -184,12 +184,17 @@ def valitse_kortti():
         peli["peli_loppu"] = True
         peli["voittaja"] = pelaaja["nimi"]
         viesti = pelaaja["nimi"] + " löysi rahasäkin ja voitti!"
+
+    elif valittu_kortti["tyyppi"] == "huti":
+        viesti = "Huti! Mitään ei tapahtunut."
+    
     elif valittu_kortti["tyyppi"] == "rosvo":
         if pelaaja["kolikot"] > 0:
             pelaaja["kolikot"] -= 1
             viesti = "Rosvo vei yhden kolikon!"
         else:
             viesti = "Rosvo ei löytänyt kolikkoa."
+            
     elif valittu_kortti["tyyppi"] == "ryosto":
         if vastustaja["kolikot"] > 0:
             vastustaja["kolikot"] -= 1
