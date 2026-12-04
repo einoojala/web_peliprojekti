@@ -1,10 +1,13 @@
+// Odotetaan, että että HTML-sivu on ladattu kokonaan.
 document.addEventListener("DOMContentLoaded", () => {
 
+    // Haetaan lomake ja pelaajien nimikentät HTML:stä.
     const lomake = document.getElementById("start-form");
     const player1Input = document.getElementById("pelaaja1");
     const player2Input = document.getElementById("pelaaja2");
     const errorMessage = document.getElementById("error-message");
 
+    // Suoritetaan toiminto, kun lomake lähetetään.
     lomake.addEventListener("submit", async (event) => {
 
         event.preventDefault();
