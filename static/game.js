@@ -9,7 +9,6 @@ const apiUrl = "/api/select";
 winnerSection.hidden = true;
 
 function showGame(peli) {
-
     document.getElementById("player1-name").textContent = peli.pelaajat[0].nimi;
     document.getElementById("player1-coins").textContent = peli.pelaajat[0].kolikot;
     document.getElementById("player2-name").textContent = peli.pelaajat[1].nimi;
@@ -20,7 +19,6 @@ function showGame(peli) {
         "active-player",
         peli.vuoro === 0 && !peli.peli_loppu
     );
-
     document.getElementById("player-two").classList.toggle(
         "active-player",
         peli.vuoro === 1 && !peli.peli_loppu
@@ -54,10 +52,8 @@ function showGame(peli) {
         button.disabled = card.naytetty || peli.peli_loppu;
         button.setAttribute(
             "aria-label",
-            `Kortti ${index + 1}: ${card.naytetty ? card.nimi : "käännä kortti"}`
-
+            `Kortti ${index + 1}: ${card.naytetty ? card.nimi : "Käännä kortti"}`
         );
-
         button.addEventListener("click", () => selectCard(card.id));
         cardGrid.append(button);
     });
@@ -89,12 +85,12 @@ async function updateGame(options) {
         const peli = await response.json();
 
         if(!response.ok){
-            cardMessage.textContent = peli.error || "pelitietojen hakeminen epäonnistui";
+            cardMessage.textContent = peli.error || "Pelitietojen hakeminen epäonnistui";
             return;
         }
         showGame(peli);
     } catch {
-        cardMessage.textContent = "Pelitilannetta ei saatu. Lataa uudellen."
+        cardMessage.textContent = "Pelitilannetta ei saatu. Lataa uudelleen."
     }
 }
 
@@ -132,7 +128,6 @@ async function aloitaUudestaan() {
             cardMessage.textContent = peli.error;
             return;
         }
-
         showGame(peli);
 
     } catch (error) {
@@ -142,5 +137,4 @@ async function aloitaUudestaan() {
 }
 
 restartButton.addEventListener("click", aloitaUudestaan);
-
 updateGame();
