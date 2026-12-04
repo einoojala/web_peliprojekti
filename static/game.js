@@ -78,22 +78,14 @@ function showGame(peli) {
 
 // Palautetaan kortin merkki
 function kortinMerkki(tyyppi) {
-    if (tyyppi === "kolikko") {
-        return "🪙";
-    }
-    if (tyyppi === "raha") {
-        return "💰";
-    }
-    if (tyyppi === "huti") {
-        return "❌";
-    }
-    if (tyyppi === "rosvo") {
-        return "🥷";
-    }
-    if (tyyppi === "ryosto") {
-        return "🏴‍☠️";
-    }
-    return "?";
+    const merkit = {
+        kolikko: "🪙",
+        raha: "💰",
+        huti: "❌",
+        rosvo: "🥷",
+        ryosto: "🏴‍☠️"
+    };
+    return merkit[tyyppi] || "?";
 }
 
 // Haetaan / päivitetään pelin tiedot palvelimelta
