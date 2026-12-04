@@ -36,7 +36,6 @@ function showGame(peli) {
     cardMessage.textContent = peli.viesti;
     // Näytetään voittajan ilmoitus vain kun peli päättyy
     winnerSection.hidden = !peli.peli_loppu;
-    winnerSection.classList.toggle("hidden", !peli.peli_loppu);
 
     // Näytetään voittajan nimi tai tasapeli
     if (peli.peli_loppu) {
