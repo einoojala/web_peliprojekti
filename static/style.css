@@ -36,7 +36,7 @@ h1, h2 {
     padding: 35px;
     text-align: center;
     background-color: #fffaf0;
-    border-radius: 20px;
+    
 }
 /* Aloitussivun tekstit */
 .aloitus-container h1 {
@@ -63,7 +63,6 @@ h1, h2 {
 input {
     padding: 12px;
     border: 1px solid #b99a6b;
-    border-radius: 8px;
     font-size: 16px;
 }
 
@@ -73,7 +72,6 @@ input {
     display: inline-block;
     padding: 13px 20px;
     border: none;
-    border-radius: 9px;
     background-color: #76502e;
     color: white;
     font-size: 16px;
@@ -107,7 +105,6 @@ input {
     margin: 0 auto;
     padding: 30px;
     background-color: #fffaf0;
-    border-radius: 15px;
     line-height: 1.6;
 }
 /* Ohjesivun pääotsikko*/
@@ -147,7 +144,7 @@ input {
     text-align: center;
     background-color: #fffaf0;
     border: 3px solid transparent;
-    border-radius: 12px;
+    
 }
 .player-points{
     font-size: 30px;
@@ -177,7 +174,7 @@ input {
 /*Pelikortit*/
 .card{
     min-height: 100px;
-    border-radius: 10px;
+   
     font-size: 30px;
     display: flex;
     justify-content: center;
@@ -215,7 +212,6 @@ input {
     text-align: center;
     background-color: #fff1c9;
     border: 2px solid #c18b2d;
-    border-radius: 12px;
 }
 /* Piilotetaan ilmoitus ja näytetään vain, kun jompikumpi voittaa*/
 .hidden {
