@@ -261,21 +261,3 @@ input {
         flex-direction: column;
     }
 }
-/*Pienet puhelimet*/
-@media (max-width: 400px){
-    .card-grid{
-        /*Kortit viiteen sarakkeeseen ja väliä vielä pienemmäksi*/
-        grid-template-columns: repeat(5, 1fr);
-        gap: 5px
-    }
-    .card {
-        min-height: 60px;
-        font-size: 20px;
-    }
-    .aloitus-container{
-        padding: 22px;
-    }
-    .aloitus-container h1{
-        padding: 34px;
-    }
-}
