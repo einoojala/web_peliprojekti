@@ -33,18 +33,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 headers: {
                     "Content-Type": "application/json" // Määritetään tiedon muodoksi JSON.
                 },
+                // Muutetaan pelaajien nimet JSON-muotoon lähetystä varten.
                 body: JSON.stringify({
                     player1: player1Name,
                     player2: player2Name
                 })
             });
 
+            // Vastaanotetaan palvelimen vastaus JSON-muodossa.
             const gameData = await response.json();
 
+            // Tarkistetaan, onnistuiko pelin käynnistäminen.
             if (!response.ok || gameData.error) {
                 errorMessage.textContent =
                     gameData.error || "Pelin aloittaminen epäonnistui.";
-                return;
+                return; // Keskeytetään, jos palvelin palauttaa virheen.
             }
 
             // Pelisivulle siirtyminen.
