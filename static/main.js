@@ -54,7 +54,10 @@ document.addEventListener("DOMContentLoaded", () => {
             window.location.href = "/aarrejahti/peli";
 
         } catch (error) {
+            // Tulostetaan mahdollinen yhteysvirhe selaimen konsoliin.
             console.error("Virhe:", error);
+            
+            // Näytetään käyttäjälle ilmoitus yhteysongelmasta.
             errorMessage.textContent =
                 "Yhteys palvelimeen epäonnistui.";
         }
