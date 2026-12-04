@@ -158,7 +158,6 @@ input {
 /*Pelaajan korostus häneen vuorollaan*/
 .active-player{
     border-color: #c18b2d;
-    background-color: #fffaf0;
 }
 /*Pelin vuorot*/
 .turn-section{
@@ -174,7 +173,6 @@ input {
 /*Pelikortit*/
 .card{
     min-height: 100px;
-   
     font-size: 30px;
     display: flex;
     justify-content: center;
