@@ -165,8 +165,7 @@ input {
 }
 /*Korttiin liittyvät viestit*/
 #card-message{
-    min-height: 25px;
-    font-weight: bold;  
+    min-height: 25px; 
 }
 
 /*Pelikortit*/
