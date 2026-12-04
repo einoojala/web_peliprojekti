@@ -11,8 +11,7 @@ def tallenna_peli(peli):
 
 def hae_peli():
     with open(data, "r", encoding="utf-8") as tiedosto:
-        peli = json.load(tiedosto)
-    return peli
+        return json.load(tiedosto)
 
 # Luo kaikki pelin 50 korttia ja sekoittaa.
 def luo_kortit():
@@ -72,16 +71,16 @@ def pelin_naytettavat_tiedot(peli):
                 "id": kortti["id"],
                 "naytetty": False
             })
-    tiedot = {
-        "pelaajat": peli["pelaajat"],
-        "vuoro": peli["vuoro"],
-        "kortit": kortit,
-        "peli_loppu": peli["peli_loppu"],
-        "voittaja": peli["voittaja"],
-        "viesti": peli["viesti"]
-    }
-    return tiedot
-
+            
+    return {
+    "pelaajat": peli["pelaajat"],
+    "vuoro": peli["vuoro"],
+    "kortit": kortit,
+    "peli_loppu": peli["peli_loppu"],
+    "voittaja": peli["voittaja"],
+    "viesti": peli["viesti"]
+}
+# Määrittää reitit pelin eri sivuille.
 @app.route("/aarrejahti/etusivu")
 def etusivu():
     return render_template("index.html")
