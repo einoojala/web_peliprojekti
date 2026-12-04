@@ -15,3 +15,6 @@ __pycache__/
 .DS_Store
 # windows
 Thumbs.db
+
+# Pelin aikana tallentuneet tiedot eivät päädy GitHubiin
+game_data.json
