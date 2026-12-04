@@ -210,20 +210,12 @@ input {
 
 /*Ilmoitus voittajasta*/
 .winner-section {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 450px;
-    padding: 30px;
-
+    padding: 25px;
+    margin: 25px 0;
     text-align: center;
     background-color: #fff1c9;
-    border: 3px solid #c18b2d;
+    border: 2px solid #c18b2d;
     border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
-    z-index: 1000;
 }
 /* Piilotetaan ilmoitus ja näytetään vain, kun jompikumpi voittaa*/
 .hidden {
