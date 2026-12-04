@@ -8,8 +8,7 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-image:
-        linear-gradient(rgba(245, 234, 213, 0.7), rgba(245, 234, 213, 0.7)),
-        url("/static/pictures/taustakuva.jpg");
+        linear-gradient(rgba(245, 234, 213, 0.7), rgba(245, 234, 213, 0.7)), url("/static/pictures/taustakuva.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -78,17 +77,15 @@ input {
     text-decoration: none;
     text-align: center;
     cursor: pointer;
+    margin: 12px;
 }
-/* Painikkeen väri muuttuu, kun hiiri viedään päälle */
+/* Objektin väri muuttuu, kun hiiri viedään päälle */
 .main-button:hover,
-.instruction-button:hover {
+.instruction-button:hover
+.card-back:hover{
     background-color: #4d321d;
 }
-/* Ohje napin tyylit */
-.instruction-button {
-    margin-top: 12px;
-    background-color: black;
-}
+
 /* Virheilmoitus */
 #error-message {
     color: red;
@@ -146,10 +143,12 @@ input {
     border: 3px solid transparent;
     
 }
+/*Pisteet tekstin koko*/
 .player-points{
     font-size: 30px;
    
 }
+/*Pisteet numeron koko*/
 .player-points span {
     font-size: 35px;
 
@@ -184,10 +183,7 @@ input {
     font-weight: bold;
     cursor: pointer;
 }
-/* Kortin väri muuttuu kun hiiri menee sen päälle*/
-.card-back:hover{
-    background-color: #5d3d25;
-}
+
 .card-grid{
     display: grid;
     grid-template-columns: repeat(10, 1fr);
