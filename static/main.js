@@ -12,8 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         event.preventDefault();
 
-        const player1Name = player1Input.Value.trim();
-        const player2Name = player2Input.Value.trim();
+        const player1Name = player1Input.value.trim();
+        const player2Name = player2Input.value.trim();
 
         errorMessage.textContent = "";
 
@@ -29,8 +29,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    pelaaja1: player1Name,
-                    pelaaja2: player2Name
+                    player1: player1Name,
+                    player2: player2Name
                 })
             });
 
