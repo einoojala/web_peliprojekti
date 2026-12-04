@@ -1,79 +1,58 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    const startButton = document.getElementById("startButton");
-    const helpButton = document.getElementById("helpButton");
+    const lomake = document.getElementById("start-form");
+    const player1Input = document.getElementById("pelaaja1");
+    const player2Input = document.getElementById("pelaaja2");
+    const errorMessage = document.getElementById("error-message");
 
-    const player1Input = document.getElementById("player1");
-    const player2Input = document.getElementById("player2");
+    lomake.addEventListener("submit", async (event) => {
 
-    const errorMessage = document.getElementById("errorMessage");
-
-
-    startButton.addEventListener("click", async () => {
-
+        event.preventDefault();
 
         const player1Name = player1Input.Value.trim();
-        const player2Name = player1Input.Value.trim();
+        const player2Name = player2Input.Value.trim();
 
-        
-        errornMessage.textContent = "";
+        errorMessage.textContent = "";
 
-        if (player1Name == "" || player2Name === "") {
-            
+        if (player1Name === "" || player2Name === "") {
             errorMessage.textContent = "Anna molempien pelaajien nimet!";
             return;
         }
 
         try {
-
-            const response = await fetch("/start_game", {
+            const response = await fetch("/api/start", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    player1: player1Name,
-                    player2: player2Name
+                    pelaaja1: player1Name,
+                    pelaaja2: player2Name
                 })
             });
 
-
-
             const gameData = await response.json();
-
 
             if (!response.ok || gameData.error) {
                 errorMessage.textContent =
-                    gameData.error || "Pelin aloittaminen epäonnistunut.";
+                    gameData.error || "Pelin aloittaminen epäonnistui.";
                 return;
             }
 
-
-            document.getElementById("startScreen").style.display = "none";
-            document.getElementById("gameScreen").style.display = "block";
-
-
-            document.getElementById("player1Name").text.Content =
-                gameData.Player1;
-
-
-            document.getElementById("player2Name").text.Content =
-                gameData.Player2;
+            // Pelisivulle siirtyminen.
+            window.location.href = "/aarrejahti/peli";
 
         } catch (error) {
-
             console.error("Virhe:", error);
             errorMessage.textContent =
                 "Yhteys palvelimeen epäonnistui.";
-
         }
-
-
-
-
+    });
 
 });
 
+
+/*
 help.helpButton.addEventListener("click", () => {
 
     document.getElementById("helpScreen").style.display = "block";
@@ -177,4 +156,4 @@ async function playCard(cardId) {
         
 
 });
-
+*/
