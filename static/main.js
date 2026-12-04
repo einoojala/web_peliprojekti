@@ -1,4 +1,4 @@
-// Odotetaan, että että HTML-sivu on ladattu kokonaan.
+// Odotetaan, että HTML-sivu on ladattu.
 document.addEventListener("DOMContentLoaded", () => {
 
     // Haetaan lomake ja pelaajien nimikentät HTML:stä.
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // Aloitetaan yhteys Python-palvelimeen.
+        // Lähetetään pelaajien nimet palvelimelle.
         try {
             // Lähetetään pelaajien nimet palvelimelle POST-pyynöllä.
             const response = await fetch("/api/start", {
@@ -62,5 +62,4 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Yhteys palvelimeen epäonnistui.";
         }
     });
-
 });
