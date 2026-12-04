@@ -4,12 +4,11 @@ import json
 
 app = Flask(__name__)
 data = "game_data.json"
-# Tallentaa pelin tiedot.
+
 def tallenna_peli(peli):
     with open(data, "w", encoding="utf-8") as tiedosto:
         json.dump(peli, tiedosto, ensure_ascii=False, indent=4)
 
-# Lukee pelin tiedot.
 def hae_peli():
     with open(data, "r", encoding="utf-8") as tiedosto:
         peli = json.load(tiedosto)
@@ -178,39 +177,39 @@ def valitse_kortti():
     # Tarkastetaan, mitä valittu kortti tekee.
     if valittu_kortti["tyyppi"] == "kolikko":
         pelaaja["kolikot"] += 1
-        viesti = pelaaja["nimi"] + " sai yhden kolikon!"
+        viesti = pelaaja["nimi"] + " sai yhden kolikon 🪙!"
 
     elif valittu_kortti["tyyppi"] == "raha":
         peli["peli_loppu"] = True
         peli["voittaja"] = pelaaja["nimi"]
-        viesti = pelaaja["nimi"] + " löysi rahasäkin ja voitti!"
+        viesti = pelaaja["nimi"] + " löysi rahasäkin ja voitti 💰!"
 
     elif valittu_kortti["tyyppi"] == "huti":
-        viesti = "Huti! Mitään ei tapahtunut."
+        viesti = "Huti! Mitään ei tapahtunut❌."
     
     elif valittu_kortti["tyyppi"] == "rosvo":
         if pelaaja["kolikot"] > 0:
             pelaaja["kolikot"] -= 1
-            viesti = "Rosvo vei yhden kolikon!"
+            viesti = "Rosvo vei yhden kolikon 🥷!"
         else:
-            viesti = "Rosvo ei löytänyt kolikkoa."
+            viesti = "Rosvo ei löytänyt kolikkoa 🥷."
             
     elif valittu_kortti["tyyppi"] == "ryosto":
         if vastustaja["kolikot"] > 0:
             vastustaja["kolikot"] -= 1
             pelaaja["kolikot"] += 1
-            viesti = "Sait yhden kolikon vastustajalta!"
+            viesti = "Ryöstö! Sait yhden kolikon vastustajalta 🏴‍☠️!"
         else:
-            viesti = "Ryöstöretki ei onnistunut."
+            viesti = "Ryöstö ei onnistunut 🏴‍☠️."
             
     # Pelaaja voittaa, jos hänellä on vähintään kolme kolikkoa.
     if pelaaja["kolikot"] >= 3 and not peli["peli_loppu"]:
         peli["peli_loppu"] = True
         peli["voittaja"] = pelaaja["nimi"]
         viesti = pelaaja["nimi"] + " keräsi kolme kolikkoa ja voitti!"
+
     # Lasketaan, montako korttia on vielä jäljellä.
     kayttamattomat = 0
-
     for kortti in peli["kortit"]:
         if not kortti["naytetty"]:
             kayttamattomat += 1
