@@ -19,16 +19,19 @@ document.addEventListener("DOMContentLoaded", () => {
         // Tyhjennetään mahdollinen aikaisempi virheilmoitus.
         errorMessage.textContent = "";
 
+        // Tarkistetaan, että molemmat pelaajat ovat antaneet nimensä.
         if (player1Name === "" || player2Name === "") {
             errorMessage.textContent = "Anna molempien pelaajien nimet!";
-            return;
+            return; // Keskeytetään, jos nimi puuttuu.
         }
 
+        // Aloitetaan yhteys Python-palvelimeen.
         try {
+            // Lähetetään pelaajien nimet palvelimelle POST-pyynöllä.
             const response = await fetch("/api/start", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json" // Määritetään tiedon muodoksi JSON.
                 },
                 body: JSON.stringify({
                     player1: player1Name,
