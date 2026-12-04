@@ -9,12 +9,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Suoritetaan toiminto, kun lomake lähetetään.
     lomake.addEventListener("submit", async (event) => {
-
+        // Estetään sivun automaattinen uudelleenlataus.
         event.preventDefault();
 
+        // Haetaan pelaajien nimet ja poistetaan ylimääräiset välilyönnit.
         const player1Name = player1Input.value.trim();
         const player2Name = player2Input.value.trim();
 
+        // Tyhjennetään mahdollinen aikaisempi virheilmoitus.
         errorMessage.textContent = "";
 
         if (player1Name === "" || player2Name === "") {
