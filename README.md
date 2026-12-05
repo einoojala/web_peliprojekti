@@ -54,7 +54,7 @@
 
 ## Ohjeet sovelluksen käynnistämiseen
 **Pelaaminen verkossa (Render)**
-- Peli on julkaistu Render-palvelussa, joten sitä voi pelata suoraan verkkoselaimessa ilman erillistä lataamista.
+- Peli on julkaistu Render-palvelussa, joten sitä voi pelata suoraan selaimessa ilman erillistä lataamista.
 - Avaa peli osoiteessa: [https://web-peliprojekti-rml5.onrender.com/aarrejahti/etusivu] ja peli on valmis pelattavaksi.
 
 **Pelin käynnistäminen paikallisesti**
