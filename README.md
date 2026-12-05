@@ -48,10 +48,14 @@
 - JavaScript: Pelin toiminnallisuus selaimessa, esim. korttien valitseminen ja tietojen näyttäminen.
 - JSON: Pelin tiedot tallennetaan game_data.json-tiedostoon.
 
+## Ulkoiset tietolähteet
+- **CSS:ään** on otettu ohjeita w3schools sivuilta: [https://www.w3schools.com/css/]
+- **Python/flask** tiedostoon on otettu inspiraatiota GeeksforGeeks sivuilta:[https://www.geeksforgeeks.org/python/flask-rendering-templates/]
+
 ## Ohjeet sovelluksen käynnistämiseen
 **Pelaaminen verkossa (Render)**
-- Peli on julkaistu Render-palvelussa, joten sitä voi pelata suoraan verkkoselaimessa ilman erillistä lataamista tai asentamista.
-- Avaa pelin verkko-osoiteessa: [https://web-peliprojekti-rml5.onrender.com/aarrejahti/etusivu], ja peli on valmis pelattavaksi!
+- Peli on julkaistu Render-palvelussa, joten sitä voi pelata suoraan verkkoselaimessa ilman erillistä lataamista.
+- Avaa peli osoiteessa: [https://web-peliprojekti-rml5.onrender.com/aarrejahti/etusivu] ja peli on valmis pelattavaksi.
 
 **Pelin käynnistäminen paikallisesti**
 - Jos haluat pelata peliä omalla tietokoneellasi paikallisesti, noudata näitä ohjeita:
@@ -61,7 +65,7 @@
 3. Luo ja aktivoi virtuaaliympäristö.
 4. Asenna tarvittavat kirjastot komennolla `pip install -r requirements.txt`.
 5. Käynnistä Flask-sovellus suorittamalla `app.py`-tiedosto.
-6. Avaa selaimessa osoite http://127.0.0.1:3000/aarrejahti/etusivu.
+6. Avaa selaimessa osoite http://127.0.0.1:3000/aarrejahti/etusivu
 
 ## Kuvaus työnjaosta
 **Työnjako peliprojektissa:**
