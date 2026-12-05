@@ -49,7 +49,8 @@
 - JSON: Pelin tiedot tallennetaan game_data.json-tiedostoon.
 
 ## Ulkoiset tietolähteet
-- **CSS:ään** on otettu ohjeita w3schools sivuilta: [https://www.w3schools.com/css/]
+- Pelin taustakuva otettu Magnific sivustolta: [https://www.magnific.com/free-photos-vectors/old-map]
+- **CSS:ään** on otettu ohjeita W3Schools sivuilta: [https://www.w3schools.com/css/]
 - **Python/flask** tiedostoon on otettu inspiraatiota GeeksforGeeks sivuilta:[https://www.geeksforgeeks.org/python/flask-rendering-templates/]
 
 ## Ohjeet sovelluksen käynnistämiseen
