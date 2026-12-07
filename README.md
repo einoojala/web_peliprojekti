@@ -29,7 +29,7 @@
 - Jos löytää rahasäkin voittaa heti. Rahasäkkejä on pelissä vain yksi kappale.
 
 **Kestävän kehtyksen tavoite**
-- Peli liittyy kestävän kehityksen tavoitteeseen 1.Ei köyhyyttä (poistaa köyhyys kaikissa sen muodoissa). Pelin kolikot kuvaavat taloudellisia resursseja, joita tarvitaan ihmisten toimeentuloon. Pelissä on kolikoita, joita kerätään ja menetetään, mikä kuvastaa taloudellisen tilanteen vaihtelua ja rahan merkitystä.
+- Peli liittyy kestävän kehityksen tavoitteeseen 1. Ei köyhyyttä (poistaa köyhyys kaikissa sen muodoissa). Pelin kolikot kuvaavat taloudellisia resursseja, joita tarvitaan ihmisten toimeentuloon. Pelissä on kolikoita, joita kerätään ja menetetään, mikä kuvastaa taloudellisen tilanteen vaihtelua ja rahan merkitystä.
 
 ## Tärkeimmät ominaisuudet ja toiminnallisuus
 - Pelissä on kaksi pelaajaa, jotka antavat itselleen nimet pelin etusivulla ennen kuin peli aloitetaan.
@@ -43,15 +43,17 @@
 ## Käytetyt teknologiat
 - Python: Pelin toiminnallisuus ja pelin tietojen käsittely.
 - Flask: Verkkosovelluksen toteuttaminen ja eri sivujen välillä liikkuminen.
-- HTML: Verkkosivujen rakenteen luominen.
-- CSS: Verkkosivujen ulkoasun ja tyylien muokkaaminen.
+- HTML: Pelin rakenteen luominen.
+- CSS: Pelin ulkoasun ja tyylien muokkaaminen.
 - JavaScript: Pelin toiminnallisuus selaimessa, esim. korttien valitseminen ja tietojen näyttäminen.
 - JSON: Pelin tiedot tallennetaan game_data.json-tiedostoon.
 
 ## Ulkoiset tietolähteet
 - Pelin taustakuva otettu Magnific sivustolta: [https://www.magnific.com/free-photos-vectors/old-map]
 - **CSS:ään** on otettu ohjeita W3Schools sivuilta: [https://www.w3schools.com/css/]
-- **Python/flask** tiedostoon on otettu inspiraatiota GeeksforGeeks sivuilta:[https://www.geeksforgeeks.org/python/flask-rendering-templates/]
+- **Python/flask** tiedostoon on otettu inspiraatiota GeeksforGeeks ja Flask.projects.com sivuilta:[https://www.geeksforgeeks.org/python/flask-rendering-templates/] ja [https://flask.palletsprojects.com/en/stable/quickstart/#routing]
+- **Javascript** tiedostoihin etsimme ohjeita MDN Web Docs palvelusta: [https://developer.mozilla.org/en-US/]
+- Samankaltaiseen koodiin otettiin ohjeita: [https://www.youtube.com/watch?v=NxRwIZWjLtE]
 
 ## Ohjeet sovelluksen käynnistämiseen
 **Pelaaminen verkossa (Render)**
@@ -74,5 +76,5 @@
 - Liul keskittyi index.html ja main.js tiedostoihin.
 - Usman keskittyi instructions.html ja main.js tiedostoihin.
 - Aapo keskittyi game.html ja game.js tiedostoihin.
-- Eino keskittyi app.py, style.css ja game_data.json tiedostoihin.
+- Eino keskittyi app.py ja style.css tiedostoihin.
 - Jokaisella oli myös mahdollisuus muokata jokaisen tiedostoja, jos huomasi niissä jotain paranneltavaa tai jos keksi tavan tehdä koodin paremmalla/helpommalla tavalla.
