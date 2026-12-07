@@ -61,7 +61,7 @@ h1, h2 {
 /* Lomakkeen tekstikentät */
 input {
     padding: 12px;
-    border: 1px solid rgba(243, 182, 78, 0.86);
+    border: 1px solid black;
     font-size: 16px;
 }
 
